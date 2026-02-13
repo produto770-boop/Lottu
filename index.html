@@ -1,0 +1,1047 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottu - Jogos Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0,0,0,0.3);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ff8c00, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-depositar {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: #1a1a2e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-depositar:hover {
+            transform: scale(1.05);
+        }
+
+        .pix-icon {
+            background: #00b894;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .user-info {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .username {
+            font-size: 12px;
+            color: #ffd700;
+        }
+
+        .balance {
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Banner */
+        .banner {
+            margin: 15px;
+            background: linear-gradient(135deg, #000 0%, #2c1810 50%, #000 100%);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #ffd700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,215,0,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .banner h2 {
+            font-size: 24px;
+            color: #ffd700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner .prize {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255,215,0,0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Menu Icons */
+        .menu-icons {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 10px;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .menu-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,140,0,0.2) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            border: 2px solid rgba(255,215,0,0.5);
+            font-size: 30px;
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+
+        .menu-text {
+            font-size: 12px;
+            color: #fff;
+        }
+
+        /* Search Bar */
+        .search-container {
+            padding: 0 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 25px;
+            padding: 12px 20px;
+            color: white;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .btn-provider {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            color: #1a1a2e;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Recent Wins */
+        .recent-wins {
+            padding: 0 15px;
+            margin-bottom: 20px;
+        }
+
+        .wins-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .win-card {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(0,0,0,0.3) 100%);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 15px;
+            padding: 15px;
+            min-width: 200px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .win-game-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .win-info {
+            flex: 1;
+        }
+
+        .win-user {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 5px;
+        }
+
+        .win-amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .win-game {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Section Title */
+        .section-title {
+            padding: 0 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title h3 {
+            font-size: 20px;
+            color: #ffd700;
+        }
+
+        .fire-icon {
+            color: #ff6b6b;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 0 15px;
+            margin-bottom: 100px;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(0,0,0,0.4) 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255,215,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+
+        .game-image {
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image::after {
+            content: 'GANHE AGORA!';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,0,0,0.8);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .game-name {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(26,26,46,0.95) 0%, rgba(15,15,35,1) 100%);
+            border-top: 2px solid rgba(255,215,0,0.3);
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            color: #ffd700;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .nav-text {
+            font-size: 11px;
+        }
+
+        .nav-center {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: -30px;
+            border: 3px solid #1a1a2e;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        /* Modal Depósito */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255,215,0,0.3);
+        }
+
+        .modal h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .pix-key-display {
+            background: rgba(255,215,0,0.1);
+            border: 2px solid #ffd700;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffd700;
+            word-break: break-all;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255,215,0,0.5);
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn-confirm:hover {
+            transform: scale(1.05);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            color: #ffd700;
+            cursor: pointer;
+        }
+
+        /* Withdraw Modal */
+        .withdraw-fee {
+            background: rgba(255,0,0,0.2);
+            border: 1px solid #ff6b6b;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #ff6b6b;
+            font-size: 14px;
+        }
+
+        /* Fake Game Modal */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .game-modal.active {
+            display: flex;
+        }
+
+        .slot-machine {
+            background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%);
+            border: 3px solid #ffd700;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .slots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            font-size: 60px;
+        }
+
+        .slot {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #ffd700;
+        }
+
+        .win-message {
+            font-size: 28px;
+            color: #ffd700;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255,215,0,0.8);
+            display: none;
+        }
+
+        .btn-spin {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            animation: pulse 1s infinite;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: -300px;
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ffd700;
+            z-index: 3000;
+            transition: right 0.5s;
+            max-width: 280px;
+        }
+
+        .notification.show {
+            right: 20px;
+        }
+
+        .notification-text {
+            font-weight: bold;
+            color: white;
+        }
+
+        .notification-amount {
+            font-size: 20px;
+            color: #ffd700;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">Lottu</div>
+        <div class="header-right">
+            <button class="btn-depositar" onclick="openDeposit()">
+                <span class="pix-icon">PIX</span>
+                Depositar
+            </button>
+            <div class="user-info">
+                <div class="username">jessica Bronze 1</div>
+                <div class="balance">R$ <span id="balance">0,08</span>* 👁️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <h2>🎭 CARNAVAL 🎭</h2>
+        <div class="prize">R$ 1.000.000</div>
+        <p style="font-size: 10px; margin-top: 10px; opacity: 0.8;">SE DEIXAR DE SER DIVERSÃO, PARE. JOGUE COM RESPONSABILIDADE.</p>
+    </div>
+
+    <!-- Menu Icons -->
+    <div class="menu-icons">
+        <div class="menu-item" onclick="openGame()">
+            <div class="menu-icon">📦</div>
+            <div class="menu-text">Baú</div>
+        </div>
+        <div class="menu-item" onclick="openGame()">
+            <div class="menu-icon">🎰</div>
+            <div class="menu-text">Cassino</div>
+        </div>
+        <div class="menu-item" onclick="openGame()">
+            <div class="menu-icon">🎲</div>
+            <div class="menu-text">Cassino ao Vivo</div>
+        </div>
+        <div class="menu-item" onclick="openGame()">
+            <div class="menu-icon">📜</div>
+            <div class="menu-text">Missões</div>
+        </div>
+        <div class="menu-item" onclick="openGame()">
+            <div class="menu-icon">✈️</div>
+            <div class="menu-text">Aviator</div>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="Buscar: Fortune Tiger" id="searchInput">
+            <button class="btn-provider">☰ Provedor</button>
+        </div>
+    </div>
+
+    <!-- Recent Wins -->
+    <div class="recent-wins">
+        <div class="wins-container" id="winsContainer">
+            <div class="win-card">
+                <div class="win-game-img">🐯</div>
+                <div class="win-info">
+                    <div class="win-user">*J*el</div>
+                    <div class="win-amount">Ganhou R$ 320,00</div>
+                    <div class="win-game">Fortune Tiger</div>
+                </div>
+            </div>
+            <div class="win-card">
+                <div class="win-game-img" style="background: linear-gradient(135deg, #667eea, #764ba2);">🏴‍☠️</div>
+                <div class="win-info">
+                    <div class="win-user">w*ll*n**on</div>
+                    <div class="win-amount">Ganhou R$ 2.880,00</div>
+                    <div class="win-game">Captain Kraken...</div>
+                </div>
+            </div>
+            <div class="win-card">
+                <div class="win-game-img" style="background: linear-gradient(135deg, #f093fb, #f5576c);">🍀</div>
+                <div class="win-info">
+                    <div class="win-user">m*ri*</div>
+                    <div class="win-amount">Ganhou R$ 5.420,00</div>
+                    <div class="win-game">Lucky Fortune</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Games -->
+    <div class="section-title">
+        <span class="fire-icon">🔥</span>
+        <h3>Top Jogos</h3>
+    </div>
+
+    <div class="games-grid">
+        <div class="game-card" onclick="playGame('Tiger')">
+            <div class="game-image" style="background: linear-gradient(135deg, #ff9a56, #ffad56);">🐯</div>
+            <div class="game-name">TIGER</div>
+        </div>
+        <div class="game-card" onclick="playGame('Dragon')">
+            <div class="game-image" style="background: linear-gradient(135deg, #56ab2f, #a8e063);">🐉</div>
+            <div class="game-name">DRAGON</div>
+        </div>
+        <div class="game-card" onclick="playGame('Gates')">
+            <div class="game-image" style="background: linear-gradient(135deg, #ffd700, #ff8c00);">⚡</div>
+            <div class="game-name">GATES</div>
+        </div>
+        <div class="game-card" onclick="playGame('Fortune')">
+            <div class="game-image" style="background: linear-gradient(135deg, #667eea, #764ba2);">💎</div>
+            <div class="game-name">FORTUNE</div>
+        </div>
+        <div class="game-card" onclick="playGame('Money')">
+            <div class="game-image" style="background: linear-gradient(135deg, #f093fb, #f5576c);">💰</div>
+            <div class="game-name">MONEY</div>
+        </div>
+        <div class="game-card" onclick="playGame('Lucky')">
+            <div class="game-image" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">🍀</div>
+            <div class="game-name">LUCKY</div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-text">Home</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">⚽</div>
+            <div class="nav-text">Esportes</div>
+        </div>
+        <div class="nav-center" onclick="openDeposit()">
+            <div style="font-size: 24px;">💠</div>
+            <div style="font-size: 10px;">PIX</div>
+        </div>
+        <div class="nav-item" onclick="openWithdraw()">
+            <div class="nav-icon">🎰</div>
+            <div class="nav-text">Cassino</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">📺</div>
+            <div class="nav-text">Ao Vivo</div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div class="modal" id="depositModal">
+        <div class="modal-content" style="position: relative;">
+            <span class="close-modal" onclick="closeDeposit()">×</span>
+            <h2>💰 Fazer Depósito</h2>
+            <p style="margin-bottom: 20px; opacity: 0.8;">Deposite via PIX para começar a jogar!</p>
+            
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label style="font-size: 12px; opacity: 0.7;">Chave PIX:</label>
+                <div class="pix-key-display" id="pixKey">9fbf7f12-09ba-4eb6-b45e-89db5b5a1ae8</div>
+                <button onclick="copyPixKey()" style="background: rgba(255,215,0,0.2); border: 1px solid #ffd700; color: #ffd700; padding: 8px 20px; border-radius: 20px; cursor: pointer; margin-top: 10px; font-size: 12px;">📋 Copiar Chave</button>
+            </div>
+
+            <input type="number" class="amount-input" placeholder="Valor mínimo: R$ 20,00" id="depositAmount">
+            
+            <p style="font-size: 11px; opacity: 0.6; margin: 10px 0;">
+                O depósito será processado instantaneamente após a confirmação do pagamento.
+            </p>
+
+            <button class="btn-confirm" onclick="processDeposit()">CONFIRMAR DEPÓSITO</button>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div class="modal" id="withdrawModal">
+        <div class="modal-content" style="position: relative;">
+            <span class="close-modal" onclick="closeWithdraw()">×</span>
+            <h2>💸 Solicitar Saque</h2>
+            
+            <div class="withdraw-fee">
+                ⚠️ Taxa de saque: 10%<br>
+                <small>Taxa mínima: R$ 50,00</small>
+            </div>
+
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label style="font-size: 12px; opacity: 0.7;">Saldo disponível:</label>
+                <div class="pix-key-display" style="color: #00b894; border-color: #00b894;">R$ <span id="withdrawBalance">0,08</span></div>
+            </div>
+
+            <input type="number" class="amount-input" placeholder="Valor do saque" id="withdrawAmount">
+            
+            <div style="background: rgba(255,215,0,0.1); padding: 10px; border-radius: 10px; margin: 15px 0; font-size: 12px;">
+                Você receberá: <strong style="color: #ffd700;">R$ 0,00</strong><br>
+                <small>Após dedução da taxa de 10%</small>
+            </div>
+
+            <button class="btn-confirm" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);" onclick="processWithdraw()">SOLICITAR SAQUE</button>
+            
+            <p style="font-size: 10px; opacity: 0.5; margin-top: 15px;">
+                * Saldo mínimo para saque: R$ 100,00
+            </p>
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+    <div class="game-modal" id="gameModal">
+        <div class="slot-machine">
+            <h2 style="color: #ffd700; margin-bottom: 10px;">🎰 <span id="gameName">TIGER</span> 🎰</h2>
+            <div class="slots">
+                <div class="slot" id="slot1">❓</div>
+                <div class="slot" id="slot2">❓</div>
+                <div class="slot" id="slot3">❓</div>
+            </div>
+            <div class="win-message" id="winMessage">🎉 VOCÊ GANHOU! 🎉</div>
+            <div id="winAmount" style="font-size: 32px; color: #00b894; font-weight: bold; margin: 10px 0; display: none;"></div>
+            <button class="btn-spin" onclick="spin()">GIRAR R$ 5,00</button>
+            <button onclick="closeGame()" style="background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white; padding: 10px 30px; border-radius: 20px; margin-top: 15px; cursor: pointer;">SAIR</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-text">🎉 Novo ganhador!</div>
+        <div class="notification-amount" id="notifAmount">R$ 1.250,00</div>
+        <div style="font-size: 12px; opacity: 0.8;" id="notifGame">Fortune Tiger</div>
+    </div>
+
+    <script>
+        let currentBalance = 0.08;
+        let isSpinning = false;
+
+        // Modal functions
+        function openDeposit() {
+            document.getElementById('depositModal').classList.add('active');
+        }
+
+        function closeDeposit() {
+            document.getElementById('depositModal').classList.remove('active');
+        }
+
+        function openWithdraw() {
+            document.getElementById('withdrawModal').classList.add('active');
+            document.getElementById('withdrawBalance').textContent = currentBalance.toFixed(2).replace('.', ',');
+        }
+
+        function closeWithdraw() {
+            document.getElementById('withdrawModal').classList.remove('active');
+        }
+
+        function openGame() {
+            document.getElementById('gameModal').classList.add('active');
+        }
+
+        function closeGame() {
+            document.getElementById('gameModal').classList.remove('active');
+            document.getElementById('winMessage').style.display = 'none';
+            document.getElementById('winAmount').style.display = 'none';
+            document.getElementById('slot1').textContent = '❓';
+            document.getElementById('slot2').textContent = '❓';
+            document.getElementById('slot3').textContent = '❓';
+        }
+
+        function playGame(name) {
+            document.getElementById('gameName').textContent = name;
+            openGame();
+        }
+
+        // Copy PIX key
+        function copyPixKey() {
+            const key = document.getElementById('pixKey').textContent;
+            navigator.clipboard.writeText(key).then(() => {
+                alert('Chave PIX copiada: ' + key);
+            });
+        }
+
+        // Fake deposit
+        function processDeposit() {
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            if (!amount || amount < 20) {
+                alert('Valor mínimo de depósito: R$ 20,00');
+                return;
+            }
+            
+            alert(`✅ Depósito de R$ ${amount.toFixed(2)} processado!\n\nChave PIX: 9fbf7f12-09ba-4eb6-b45e-89db5b5a1ae8\n\nEnvie o comprovante para processamento.`);
+            closeDeposit();
+            
+            // Fake balance update
+            setTimeout(() => {
+                currentBalance += amount;
+                document.getElementById('balance').textContent = currentBalance.toFixed(2).replace('.', ',');
+                showNotification('Depósito confirmado!', `R$ ${amount.toFixed(2)}`, 'Saldo creditado');
+            }, 2000);
+        }
+
+        // Fake withdraw with high fee
+        function processWithdraw() {
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            if (!amount || amount < 100) {
+                alert('❌ Saldo mínimo para saque: R$ 100,00');
+                return;
+            }
+            if (amount > currentBalance) {
+                alert('❌ Saldo insuficiente!');
+                return;
+            }
+            
+            const fee = amount * 0.10;
+            const netAmount = amount - fee;
+            
+            alert(`⚠️ TAXA DE 10% APLICADA\n\nValor solicitado: R$ ${amount.toFixed(2)}\nTaxa: R$ ${fee.toFixed(2)}\nVocê receberá: R$ ${netAmount.toFixed(2)}\n\nSaque processado para análise (até 72h).`);
+            closeWithdraw();
+        }
+
+        // Slot machine with fake high wins
+        const symbols = ['🐯', '🐉', '💎', '💰', '🍀', '7️⃣', '⭐', '🎰'];
+        const highWinSymbols = ['🐯', '🐉', '💎'];
+
+        function spin() {
+            if (isSpinning) return;
+            if (currentBalance < 5) {
+                alert('Saldo insuficiente! Faça um depósito.');
+                openDeposit();
+                return;
+            }
+
+            isSpinning = true;
+            currentBalance -= 5;
+            document.getElementById('balance').textContent = currentBalance.toFixed(2).replace('.', ',');
+            
+            const btn = document.querySelector('.btn-spin');
+            btn.textContent = 'GIRANDO...';
+            btn.disabled = true;
+
+            let spins = 0;
+            const maxSpins = 20;
+            
+            const interval = setInterval(() => {
+                document.getElementById('slot1').textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                document.getElementById('slot2').textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                document.getElementById('slot3').textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                spins++;
+                if (spins >= maxSpins) {
+                    clearInterval(interval);
+                    finishSpin();
+                }
+            }, 100);
+        }
+
+        function finishSpin() {
+            // 70% chance of high win
+            const isWin = Math.random() < 0.7;
+            let winAmount = 0;
+            
+            if (isWin) {
+                const symbol = highWinSymbols[Math.floor(Math.random() * highWinSymbols.length)];
+                document.getElementById('slot1').textContent = symbol;
+                document.getElementById('slot2').textContent = symbol;
+                document.getElementById('slot3').textContent = symbol;
+                
+                winAmount = Math.floor(Math.random() * 5000) + 500;
+                currentBalance += winAmount;
+                
+                document.getElementById('winMessage').style.display = 'block';
+                document.getElementById('winAmount').textContent = `+ R$ ${winAmount.toFixed(2)}`;
+                document.getElementById('winAmount').style.display = 'block';
+                document.getElementById('balance').textContent = currentBalance.toFixed(2).replace('.', ',');
+                
+                // Add to recent wins
+                addWinToFeed('Você', winAmount, document.getElementById('gameName').textContent);
+            } else {
+                document.getElementById('slot1').textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                document.getElementById('slot2').textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                document.getElementById('slot3').textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            }
+
+            isSpinning = false;
+            const btn = document.querySelector('.btn-spin');
+            btn.textContent = 'GIRAR R$ 5,00';
+            btn.disabled = false;
+        }
+
+        function addWinToFeed(user, amount, game) {
+            const container = document.getElementById('winsContainer');
+            const card = document.createElement('div');
+            card.className = 'win-card';
+            card.innerHTML = `
+                <div class="win-game-img">🎰</div>
+                <div class="win-info">
+                    <div class="win-user">${user}</div>
+                    <div class="win-amount">Ganhou R$ ${amount.toFixed(2)}</div>
+                    <div class="win-game">${game}</div>
+                </div>
+            `;
+            container.insertBefore(card, container.firstChild);
+        }
+
+        // Notification system
+        function showNotification(title, amount, game) {
+            const notif = document.getElementById('notification');
+            document.querySelector('.notification-text').textContent = title;
+            document.getElementById('notifAmount').textContent = amount;
+            document.getElementById('notifGame').textContent = game;
+            
+            notif.classList.add('show');
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+        // Auto generate fake wins
+        setInterval(() => {
+            const names = ['*J*o', 'M*ri*', 'C*rl*s', 'An*', 'L*ca*', 'R*fa*l'];
+            const games = ['Fortune Tiger', 'Dragon', 'Gates', 'Lucky Fortune', 'Money'];
+            const amounts = [1250, 3200, 890, 5600, 2300, 7800, 1200, 4500];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomGame = games[Math.floor(Math.random() * games.length)];
+            const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
+            
+            addWinToFeed(randomName, randomAmount, randomGame);
+            showNotification('🎉 Novo ganhador!', `R$ ${randomAmount.toFixed(2)}`, randomGame);
+        }, 8000);
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.game-card');
+            
+            cards.forEach(card => {
+                const name = card.querySelector('.game-name').textContent.toLowerCase();
+                if (name.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = searchTerm === '' ? 'block' : 'none';
+                }
+            });
+        });
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+            if (event.target.classList.contains('game-modal')) {
+                closeGame();
+            }
+        }
+    </script>
+</body>
+</html>
